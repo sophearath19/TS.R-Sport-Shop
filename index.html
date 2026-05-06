@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TS.R — Active Lifestyle</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="asset/css/style.css"/>
+</head>
+<body>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- CART OVERLAY -->
+<div id="cart-overlay" class="cart-overlay" onclick="closeCart()"></div>
+
+<!-- CART SIDEBAR -->
+<div id="cart-sidebar" class="cart-sidebar">
+  <div class="cart-header">
+    <h2 class="cart-title">Your Bag</h2>
+    <button class="cart-close" onclick="closeCart()">&times;</button>
+  </div>
+  <div id="cart-items" class="cart-items"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span class="cart-total-label">Total</span>
+      <span id="cart-total" class="cart-total-price">$0.00</span>
+    </div>
+    <button class="btn-checkout" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- ANNOUNCEMENT BAR                                           -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="announce-bar">
+  <div class="announce-track">
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+    <span>•</span>
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+    <span>•</span>
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+    <span>•</span>
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+    <span>•</span>
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+    <span>•</span>
+    <span>Free Shipping &amp; Exchanges on All Domestic Orders $150 or More</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- HEADER                                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <!-- Nav Left -->
+    <nav class="nav-links">
+      <a href="#">New Arrivals</a>
+      <a href="#">Shop</a>
+      <a href="#" class="sale">Sale</a>
+      <a href="#">About</a>
+      <a href="#">Studio</a>
+    </nav>
+
+    <!-- Logo -->
+    <div class="logo">TS.R</div>
+
+    <!-- Actions Right -->
+    <div class="header-actions">
+      <!-- Search toggle -->
+      <button onclick="toggleSearch()" title="Search" style="background:none;border:none;cursor:pointer;color:var(--text);display:flex;align-items:center">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </button>
+      <!-- Cart -->
+      <button class="cart-btn" onclick="openCart()" title="Bag" style="background:none;border:none;cursor:pointer;color:var(--text);display:flex;align-items:center;position:relative">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+        <span id="cart-count" class="cart-count hidden">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- SEARCH BAR (slide down) -->
+<div id="search-wrap" class="search-wrap">
+  <div class="search-inner" style="max-width:600px;margin:0 auto;padding:0 32px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:var(--surface)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);flex-shrink:0">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input id="search-input" type="text" placeholder="Search styles, categories..." oninput="applyFilters()" style="flex:1;border:none;outline:none;font-family:'Jost',sans-serif;font-size:13px;color:var(--text);background:transparent;padding:10px 0;letter-spacing:0.5px"/>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- HERO BANNER (auto-scroll)                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div id="hero-slides" class="hero-slides">
+
+    <!-- Slide 1: Move Rest Recover -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg">
+        <div class="hero-panel" style="background:linear-gradient(160deg,#f0ebe4,#e8ddd5);flex:1">
+          <span style="font-size:120px;opacity:0.15;position:absolute">
+            <img src="asset/images/lifestyle-2.jpg" alt="">
+          </span>
+        </div>
+        <div class="hero-panel" style="background:linear-gradient(160deg,#d4ccc6,#c2b8b0);flex:1">
+          <span style="font-size:100px;opacity:0.2;position:absolute"></span>
+        </div>
+      </div>
+      <div class="hero-content center" style="left:0;right:0;padding:0 48px;display:flex;flex-direction:column;align-items:center">
+        <span class="hero-eyebrow">New Collection 2025</span>
+        <h1 class="hero-title">MOVE.<br>REST.<br>RECOVER.</h1>
+        <a href="#shop" class="hero-cta" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">Discover the Drop</a>
+      </div>
+    </div>
+
+    <!-- Slide 2: Active Lifestyle -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg">
+        <div class="hero-panel" style="background:linear-gradient(140deg,#2a2520,#3d3530);flex:1">
+          <span style="font-size:110px;opacity:0.15;position:absolute"></span>
+        </div>
+        <div class="hero-panel" style="background:linear-gradient(140deg,#5B6378,#3d4558);flex:1">
+          <span style="font-size:110px;opacity:0.2;position:absolute">
+            <img src="asset/images/real-life-gym.jpg" alt="">
+          </span>
+        </div>
+      </div>
+      <div class="hero-content" style="left:0;right:0;padding:0 80px;display:flex;flex-direction:column;align-items:flex-start">
+        <span class="hero-eyebrow" style="color:rgba(255,255,255,0.5)">The Active Lifestyle Edit</span>
+        <h1 class="hero-title light">STRENGTH<br>IN EVERY<br>STITCH.</h1>
+        <a href="#shop" class="hero-cta light" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">Shop Collection</a>
+      </div>
+    </div>
+
+    <!-- Slide 3: Lounge -->
+    <div class="hero-slide">
+      <div class="hero-slide-bg">
+        <div class="hero-panel" style="background:linear-gradient(160deg,#E8C4B0,#d4a88c);flex:1.2">
+          <span style="font-size:110px;opacity:0.2;position:absolute">
+            <img src="asset/images/girl-gym.jpg" alt="">
+          </span>
+        </div>
+        <div class="hero-panel" style="background:linear-gradient(160deg,#f5efe9,#ede4da);flex:0.8">
+          <span style="font-size:90px;opacity:0.18;position:absolute"></span>
+        </div>
+      </div>
+      <div class="hero-content right" style="right:0;padding:0 80px;display:flex;flex-direction:column;align-items:flex-end">
+        <span class="hero-eyebrow">New Lounge</span>
+        <h1 class="hero-title">OUR COMFY<br>GIRL ERA.</h1>
+        <a href="#shop" class="hero-cta" onclick="selectCategory(document.querySelector('[data-cat=sweatsuits]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">Shop Lounge</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Arrows -->
+  <button class="hero-arrow prev" onclick="prevSlide()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-arrow next" onclick="nextSlide()">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- NEW ARRIVALS SCROLL STRIP                                  -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="new-arrivals-section">
+  <div class="section-header">
+    <div>
+      <p class="section-title">New Arrivals</p>
+      <p class="section-sub">Just dropped — shop before it sells out</p>
+    </div>
+    <a href="#shop" class="section-link" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'});return false">View All</a>
+  </div>
+  <div class="scroll-strip-wrap">
+    <button class="scroll-arrow left" onclick="scrollStrip(-1)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <div id="new-arrivals-strip" class="scroll-strip"></div>
+    <button class="scroll-arrow right" onclick="scrollStrip(1)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- CATEGORY BANNERS                                           -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<div class="cat-banners">
+  <div class="cat-banner" style="background:linear-gradient(160deg,#2a2520,#1a1a1a)" onclick="selectCategory(document.querySelector('[data-cat=rompers]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    <div class="cat-banner-emoji">
+      <img src="asset/images/romper-style.jpg" alt="">
+    </div>
+    <span class="cat-banner-label" style="color:rgba(255,255,255,0.45)">Shop New</span>
+    <h3 class="cat-banner-title" style="color:#fff">Rompers</h3>
+    <p class="cat-banner-sub" style="color:rgba(255,255,255,0.45)">For workouts, errands, looking cute and more.</p>
+    <span class="cat-banner-cta" style="color:#fff;border-color:rgba(255,255,255,0.4)">Shop Rompers</span>
+  </div>
+  <div class="cat-banner" style="background:linear-gradient(160deg,#f0ebe4,#e0d5cb)" onclick="selectCategory(document.querySelector('[data-cat=sweatsuits]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+    <div class="cat-banner-emoji">
+      <img src="asset/images/louge-outfit.jpg" alt="">
+    </div>
+    <span class="cat-banner-label">Shop New</span>
+    <h3 class="cat-banner-title">Lounge</h3>
+    <p class="cat-banner-sub">Our comfy girl era isn't going anywhere.</p>
+    <span class="cat-banner-cta">Shop Lounge</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- SHOP ALL — FILTER + GRID                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section id="shop" class="shop-section">
+  <div class="section-header" style="padding:0 0 0;margin-bottom:20px">
+    <div>
+      <p class="section-title">All Styles</p>
+      <p id="result-count" class="section-sub"></p>
+    </div>
+  </div>
+
+  <!-- Filter Bar -->
+  <div class="filter-bar">
+    <!-- Category Pills -->
+    <div class="filter-pills">
+      <button class="filter-pill active" data-cat="all"        onclick="selectCategory(this)">All</button>
+      <button class="filter-pill" data-cat="rompers"           onclick="selectCategory(this)">Rompers</button>
+      <button class="filter-pill" data-cat="tops"              onclick="selectCategory(this)">Tops</button>
+      <button class="filter-pill" data-cat="bras"              onclick="selectCategory(this)">Bras</button>
+      <button class="filter-pill" data-cat="leggings"          onclick="selectCategory(this)">Leggings</button>
+      <button class="filter-pill" data-cat="bottoms"           onclick="selectCategory(this)">Bottoms</button>
+      <button class="filter-pill" data-cat="outerwear"         onclick="selectCategory(this)">Outerwear</button>
+      <button class="filter-pill" data-cat="sweatsuits"        onclick="selectCategory(this)">Sweatsuits</button>
+    </div>
+
+    <!-- Right: Price + Sort -->
+    <div class="filter-right">
+      <div class="price-filter">
+        <span>Max $<span id="price-label">500</span></span>
+        <input type="range" id="price-range" min="20" max="500" value="500" oninput="updatePriceLabel()"/>
+      </div>
+      <select id="sort-select" class="sort-select" onchange="applyFilters()">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low–High</option>
+        <option value="price-desc">Price: High–Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div id="product-grid" class="product-grid"></div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- WHAT ARE YOU LOOKING FOR                                   -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<section class="shop-by">
+  <div class="section-header" style="padding:0;margin-bottom:0">
+    <div>
+      <p style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px">Explore</p>
+      <p class="section-title">What Are You Looking For?</p>
+    </div>
+  </div>
+  <div class="shop-by-grid">
+    <div class="shop-by-card" style="background:linear-gradient(140deg,#eae8e6,#d3ccc7cd)" onclick="selectCategory(document.querySelector('[data-cat=sweatsuits]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      <div class="shop-by-emoji">
+        <img src="asset/images/Sweatsuit.jpg" alt="">
+      </div>
+      <span class="shop-by-label">Sweatsuits</span>
+    </div>
+    <div class="shop-by-card" style="background:linear-gradient(140deg,#3a3938,#454545)" onclick="selectCategory(document.querySelector('[data-cat=leggings]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      <div class="shop-by-emoji">
+        <img src="asset/images/Legging.jpg" alt="">
+      </div>
+      <span class="shop-by-label" style="color:#f0ecec;border-color:rgba(255, 255, 255, 0.667)">Leggings</span>
+    </div>
+    <div class="shop-by-card" style="background:linear-gradient(140deg,#1a1a1a,#2a2520)" onclick="selectCategory(document.querySelector('[data-cat=outerwear]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      <div class="shop-by-emoji">
+        <img src="asset/images/Jacket.jpg" alt="">
+      </div>
+      <span class="shop-by-label" style="color:#fff;border-color:rgba(255,255,255,0.5)">Outerwear</span>
+    </div>
+    <div class="shop-by-card" style="background:linear-gradient(140deg,#b7a8a0,#e4cfc2)" onclick="selectCategory(document.querySelector('[data-cat=bras]'));document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+      <div class="shop-by-emoji">
+        <img src="asset/images/bra-style.jpg" alt="">
+      </div>
+      <span class="shop-by-label">Bras</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<!-- FOOTER                                                     -->
+<!-- ══════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-logo">TS.R</div>
+  <div class="footer-links">
+    <a href="#">New Arrivals</a>
+    <a href="#">Shop</a>
+    <a href="#">Sale</a>
+    <a href="#">About</a>
+    <a href="#">Studio</a>
+    <a href="#">Blog</a>
+  </div>
+  <p class="footer-copy">© 2026 TS.R Active. All rights reserved.</p>
+</footer>
+
+<script src="asset/js/javascript.js"></script>
+</body>
+</html>
